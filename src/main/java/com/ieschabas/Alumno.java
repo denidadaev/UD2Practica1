@@ -4,41 +4,50 @@ package com.ieschabas;
  * Clase que representa un alumno con nombre y nota.
  */
 public class Alumno {
-    // Atributos privados para almacenar el nombre y la nota
-    private String nombre;
-    private double nota;
+    // Atributos: variables que almacenan los datos del alumno
+    private String nombre; // Nombre del alumno
+    private double nota;   // Nota del alumno
 
-    /**
-     * Constructor que inicializa un alumno
-     * @param nombre El nombre del alumno
-     * @param nota La nota del alumno
-     */
+    // Constructor: inicializa los atributos al crear un objeto
     public Alumno(String nombre, double nota) {
-        this.nombre = nombre;
-        this.nota = nota;
+        this.nombre = nombre; // Asigna el nombre recibido al atributo
+        this.nota = nota;     // Asigna la nota recibida al atributo
     }
 
-    /**
-     * Método que indica si el alumno ha aprobado
-     * @return true si la nota es mayor o igual a 5, false en caso contrario
-     */
+    // Método para verificar si el alumno aprobó (nota >= 5)
     public boolean aprobado() {
-        return nota >= 5;
+        return nota >= 5; // Devuelve true si la nota es mayor o igual a 5
     }
 
-    /**
-     * Getter para obtener el nombre
-     * @return El nombre del alumno
-     */
+    // Getter para nombre: devuelve el valor del atributo nombre
     public String getNombre() {
         return nombre;
     }
 
-    /**
-     * Getter para obtener la nota
-     * @return La nota del alumno
-     */
+    // Setter para nombre: permite modificar el atributo nombre
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    // Getter para nota: devuelve el valor del atributo nota
     public double getNota() {
         return nota;
+    }
+
+    // Setter para nota: permite modificar el atributo nota
+    public void setNota(double nota) {
+        this.nota = nota;
+    }
+
+    // Método main: punto de entrada para probar la clase
+    public static void main(String[] args) {
+        // Crear un objeto Alumno con nombre "María" y nota 6.5
+        Alumno alumno = new Alumno("Deni", 8.5);
+        // Mostrar el nombre usando el getter
+        System.out.println("Nombre: " + alumno.getNombre());
+        // Mostrar la nota usando el getter
+        System.out.println("Nota: " + alumno.getNota());
+        // Mostrar si el alumno aprobó usando el método aprobado
+        System.out.println("¿Aprobado? " + (alumno.aprobado() ? "Sí" : "No"));
     }
 }
