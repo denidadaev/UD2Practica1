@@ -1,50 +1,72 @@
 package com.ieschabas;
 
 /**
- * Clase que representa un rectángulo con base y altura.
+ * Clase que define un rectangulo
+ * @author Deni
+ * @version 1.0
  */
+
 public class Rectangulo {
-    // Atributos: variables que almacenan las dimensiones del rectángulo
-    private double base;   // Base del rectángulo
-    private double altura; // Altura del rectángulo
+    private double base;
+    private double altura;
 
-    // Constructor: inicializa base y altura al crear un objeto
-    public Rectangulo(double base, double altura) {
-        this.base = base;     // Asigna la base recibida al atributo
-        this.altura = altura; // Asigna la altura recibida al atributo
+    //Constructor por defecto de la clase Rectangulo
+    public Rectangulo(){
     }
 
-    // Método para calcular el área: multiplica base por altura
-    public double calcularArea() {
-        return base * altura; // Devuelve el área del rectángulo
-    }
-
-    // Getter para base: devuelve el valor del atributo base
-    public double getBase() {
-        return base;
-    }
-
-    // Setter para base: permite modificar el atributo base
-    public void setBase(double base) {
+    /**
+     * Constructor sobrecargado de la clase Rectangulo
+     * @param base
+     * @param altura
+     */
+    public Rectangulo(double base, double altura){
         this.base = base;
-    }
-
-    // Getter para altura: devuelve el valor del atributo altura
-    public double getAltura() {
-        return altura;
-    }
-
-    // Setter para altura: permite modificar el atributo altura
-    public void setAltura(double altura) {
         this.altura = altura;
     }
 
-    // Método main: punto de entrada para probar la clase
-    public static void main(String[] args) {
-        // Crear un objeto Rectangulo con base 5.0 y altura 3.0
-        Rectangulo rectangulo = new Rectangulo(5.0, 3.0);
-        // Calcular el área y mostrar el resultado
-        double area = rectangulo.calcularArea();
-        System.out.println("El área del rectángulo es: " + area);
+    //Setters
+
+    /**
+     * Metodo que establece la base del rectangulo
+     * @param base
+     */
+    public void setBase(double base){
+        this.base = base;
+    }
+
+    /**
+     * Metodo que establece la altura del rectangulo
+     * @param altura
+     */
+    public void setAltura(double altura){
+        this.altura = altura;
+    }
+
+    //Getters
+
+    /**
+     * Metodo que devuelve la base del rectangulo
+     * @return base
+     */
+    public double getBase(){
+        return this.base;
+    }
+
+    /**
+     * Metodo que devuelve la altura del rectangulo
+     * @return altura
+     */
+    public double getAltura(){
+        return this.altura;
+    }
+
+    /**
+     * Metodo que calcula la area del rectangulo
+     * @return area
+     */
+    public double calcularArea(){
+        return this.base*this.altura;
     }
 }
+
+

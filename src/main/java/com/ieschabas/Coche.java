@@ -1,58 +1,53 @@
 package com.ieschabas;
 
 /**
- * Clase que representa un coche con velocidad.
+ * Clase que define coche
+ * @author Deni
+ * @version 1.0
  */
+
 public class Coche {
-    // Atributo: variable que almacena la velocidad del coche
-    private double velocidad; // Velocidad en km/h
+    private double velocidad;
 
-    // Constructor: inicializa la velocidad al crear un objeto
-    public Coche(double velocidad) {
-        this.velocidad = velocidad; // Asigna la velocidad recibida al atributo
+    //Constructor por defecto de clase Coche
+    public Coche(){
     }
 
-    // Método para acelerar: aumenta la velocidad
-    public void acelerar(double incremento) {
-        if (incremento > 0) { // Verifica que el incremento sea positivo
-            velocidad += incremento; // Aumenta la velocidad
-            System.out.println("Acelerando. Nueva velocidad: " + velocidad + " km/h");
-        } else {
-            System.out.println("El incremento debe ser positivo.");
-        }
+    /**
+     * Constuctor sobrecargado de la clase Coche
+     * @param velocidad
+     */
+    public Coche(double velocidad){
+        this.velocidad = velocidad;
     }
 
-    // Método para frenar: reduce la velocidad
-    public void frenar(double decremento) {
-        if (decremento > 0 && velocidad - decremento >= 0) { // Verifica decremento válido y velocidad no negativa
-            velocidad -= decremento; // Reduce la velocidad
-            System.out.println("Frenando. Nueva velocidad: " + velocidad + " km/h");
-        } else {
-            System.out.println("El decremento es inválido o la velocidad no puede ser negativa.");
-        }
+    //Setters
+
+    /**
+     * Metodo que establece velocidad
+     * @param velocidad
+     */
+    public void setVelocidad(double velocidad){
+        this.velocidad = velocidad;
     }
 
-    // Getter para velocidad: devuelve el valor del atributo velocidad
-    public double getVelocidad() {
-        return velocidad;
+    //Getters
+
+    /**
+     * Metodo que devuelve velocidad
+     * @return velocidad
+     */
+    public double getVelocidad(){
+        return this.velocidad;
     }
 
-    // Setter para velocidad: permite modificar el atributo velocidad
-    public void setVelocidad(double velocidad) {
-        if (velocidad >= 0) { // Verifica que la velocidad no sea negativa
-            this.velocidad = velocidad;
-        }
+    //Metodo de accelerar el coche
+    public void accelerar(double velocidad){
+        System.out.println("La velocidad actual es: " + (this.velocidad += velocidad) + " km/h");
     }
 
-    // Método main: punto de entrada para probar la clase
-    public static void main(String[] args) {
-        // Crear un objeto Coche con velocidad inicial 50 km/h
-        Coche coche = new Coche(50.0);
-        // Probar el método acelerar con un incremento de 20
-        coche.acelerar(20.0);
-        // Probar el método frenar con un decremento de 10
-        coche.frenar(10.0);
-        // Mostrar la velocidad final usando el getter
-        System.out.println("Velocidad final: " + coche.getVelocidad() + " km/h");
+    //Metodo de frenar el coche
+    public void frenar(double velocidad){
+        System.out.println("La velocidad actual es: " + (this.velocidad -= velocidad) + " km/h");
     }
 }

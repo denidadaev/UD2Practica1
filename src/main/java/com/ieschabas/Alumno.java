@@ -40,14 +40,6 @@ public class Alumno {
     }
 
     // Método main: punto de entrada para probar la clase
-    public static void main(String[] args) {
-        // Crear un objeto Alumno con nombre "María" y nota 6.5
-        Alumno alumno = new Alumno("Deni", 8.5);
-        // Mostrar el nombre usando el getter
-        System.out.println("Nombre: " + alumno.getNombre());
-        // Mostrar la nota usando el getter
-        System.out.println("Nota: " + alumno.getNota());
-        // Mostrar si el alumno aprobó usando el método aprobado
-        System.out.println("¿Aprobado? " + (alumno.aprobado() ? "Sí" : "No"));
+    public void Alumno() {
     }
 }

@@ -1,23 +1,65 @@
 package com.ieschabas;
+import java.util.Scanner;
 
-// Clase para calcular la raíz cuadrada y el cuadrado de un número
+/**
+ * Clase que define Potencia y Raiz
+ * @author Deni
+ * @version 1.0
+ */
+
 public class MathOperaciones {
-    // Método estático para realizar cálculos matemáticos con un número fijo
-    public static void realizarCalculos() {
-        // Defino un número fijo para los cálculos
-        double numero = 16.0; // Número fijo para evitar usar Scanner
-        // Muestro el número usado
-        System.out.println("Número usado: " + numero);
+    private int numero;
 
-        // Calculo la raíz cuadrada usando Math.sqrt
-        double raizCuadrada = Math.sqrt(numero);
-        // Mostrar el resultado de la raíz cuadrada
-        System.out.println("Raíz cuadrada de " + numero + " es: " + raizCuadrada);
+    //Constructor por defecto
+    public MathOperaciones(){
+    }
 
-        // Usé Math.pow para caclular la potencia
-        double potencia = Math.pow(numero, 2);
-        // Mostrar el resultado de la potencia
-        System.out.println(numero + " elevado al cuadrado es: " + potencia);
+    /**
+     * Constructor sobrecargado
+     * @param numero
+     */
+    public MathOperaciones(int numero){
+        this.numero = numero;
+    }
+
+    /**
+     * Metodo que establece numero
+     * @param numero
+     */
+    public void setNumero(int numero){
+        this.numero = numero;
+    }
+
+    /**
+     * Metodo que devuelve numero
+     * @return numero
+     */
+    public int getNumero() {
+        return numero;
+    }
+
+    //Pedimos que el usuario introduzca un numero
+    public void usuario(){
+        Scanner scan = new Scanner(System.in); //Importamos scanner para poder utilizar
+        System.out.println("Introduce un numero"); //Pedimos al usuario que introduce numero
+        int numero = scan.nextInt(); //Escaneamos un numero
+        setNumero(numero);
+    }
+
+    /**
+     * Calculamos raiz cuadrada
+     * @return
+     */
+    public double calcularRaizCuadrada(){
+        return Math.sqrt(this.numero);
+    }
+
+    /**
+     * Calculamos potencia
+     * @param potencia
+     * @return
+     */
+    public double calcularPotencia(int potencia){
+        return Math.pow(this.numero, potencia);
     }
 }
-

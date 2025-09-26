@@ -1,55 +1,89 @@
 package com.ieschabas;
-
+import java.util.Scanner;
 /**
- * Clase que representa una calculadora con operaciones básicas.
+ * Clase que define Calculadora
+ * @author Deni
+ * @version 1.0
  */
+
 public class Calculadora {
+    private double numero1;
+    private double numero2;
+    Scanner scan = new Scanner(System.in); //Importamos scanner para poder usarlo
+
+    //Constructor por defecto
+    public Calculadora(){}
+
     /**
-     * Método para sumar dos números
-     * @param a Primer número
-     * @param b Segundo número
-     * @return La suma de los dos números
+     * Constructor sobrecargado
+     * @param numero1
+     * @param numero2
      */
-    // Método para sumar dos números
-        public double suma(double a, double b) {
-            return a + b; // Devuelve la suma de a y b
-        }
-
-        // Método para restar dos números
-        public double resta(double a, double b) {
-            return a - b; // Devuelve la resta de a menos b
-        }
-
-        // Método para multiplicar dos números
-        public double multiplicacion(double a, double b) {
-            return a * b; // Devuelve el producto de a por b
-        }
-
-        // Método para dividir dos números
-        public double division(double a, double b) {
-            if (b != 0) { // Verifica que el divisor no sea cero
-                return a / b; // Devuelve el cociente de a dividido por b
-            } else {
-                System.out.println("Error: No se puede dividir por cero.");
-                return 0; // Devuelve 0 en caso de error
-            }
-        }
-
-        // Método main: punto de entrada para probar la clase
-        public static void main(String[] args) {
-            // Crear un objeto Calculadora
-            Calculadora calc = new Calculadora();
-            // Definir dos números para las operaciones
-            double num1 = 10.0;
-            double num2 = 5.0;
-
-            // Mostrar el resultado de la suma
-            System.out.println("Suma: " + calc.suma(num1, num2));
-            // Mostrar el resultado de la resta
-            System.out.println("Resta: " + calc.resta(num1, num2));
-            // Mostrar el resultado de la multiplicación
-            System.out.println("Multiplicación: " + calc.multiplicacion(num1, num2));
-            // Mostrar el resultado de la división
-            System.out.println("División: " + calc.division(num1, num2));
-        }
+    public Calculadora(double numero1, double numero2){
+        this.numero1 = numero1;
+        this.numero2 = numero2;
     }
+
+    //Setters
+
+    /**
+     * Establece numero1
+     * @param numero1
+     */
+    public void setNumero1(double numero1) {
+        this.numero1 = numero1;
+    }
+
+    /**
+     * Establece numero2
+     * @param numero2
+     */
+    public void setNumero2(double numero2) {
+        this.numero2 = numero2;
+    }
+
+    /**
+     * Devuelve numero1
+     * @return numero1
+     */
+    public double getNumero1() {
+        return numero1;
+    }
+
+    /**
+     * Devuelve numero2
+     * @return numero2
+     */
+    public double getNumero2() {
+        return numero2;
+    }
+
+    /**
+     * Metodo que permite al usuario elegir accion
+     */
+    public void usuario(){
+        //Pedimos al usuario que introduce numero
+        System.out.println("Introduce primer numero: ");
+        setNumero1(scan.nextInt());
+        System.out.println("Introduce segundo numero: ");
+        setNumero2(scan.nextInt());
+
+        //Esperamos la accion que quiere hacer
+        System.out.println("Que quiere hacer?: \n1.Sumar \n2.Restar \n3.Multiplicar \n4.Dividir");
+        switch (scan.nextInt()){
+            case 1:
+                System.out.println("La suma es: " + (numero1+numero2));
+                break;
+            case 2:
+                System.out.println("La resta es: " + (numero1-numero2));
+                break;
+            case 3:
+                System.out.println("La multiplicacion es: " + (numero1*numero2));
+                break;
+            case 4:
+                System.out.println("La division es: " + (numero1/numero2));
+                break;
+        }
+        scan.close();
+    }
+}
